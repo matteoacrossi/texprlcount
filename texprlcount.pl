@@ -85,6 +85,9 @@ close $texfileh;
 # We strip comments from the tex file
 $texfile =~ s/[^\\]%[^\n]*//g;
 
+# Strip appendix
+$texfile =~ s/\\appendix.*?\\end\{document\}/\\end\{document\}/sg;
+
 # We count the number of characters in the abstract
 my $abstract;
 ($abstract) = $texfile =~ /\\begin\{abstract\}(.*?)\\end\{abstract\}/s;
